@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wheel of the Year</title><style>
+*{box-sizing:border-box}body{margin:0;background:transparent;font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#f1edf3}main{border-radius:9px;padding:13px 16px;background:var(--bg,#3b3044);line-height:1.5}h1{font-size:16px;margin:0 0 3px;color:var(--accent,#cbb0e4);font-weight:650}p{font-size:15px;margin:0 0 3px}small{font-size:13px;color:#ddd5df;display:block}@media(max-width:400px){main{padding:10px 12px}h1,p{font-size:14px}}
+</style></head><body><main id="card"><h1 id="heading"></h1><p id="intentions"></p><small id="next"></small></main><script>
+const seasons=[
+[201,'🕯️','Imbolc','Awakening','Cleanse • Renew • Prepare • Intend','February 1','#393747','#e2d6ee'],
+[320,'🌱','Ostara','Emergence','Plant • Begin • Balance • Cultivate','March 20','#293c30','#b4d1a3'],
+[501,'🌸','Beltane','Vitality','Connect • Create • Nurture • Flourish','May 1','#482e3c','#e7aecb'],
+[621,'☀️','Litha','Abundance','Celebrate • Energize • Grow • Enjoy','June 21','#443b26','#e9cf89'],
+[801,'🌾','Lughnasadh','Harvest','Gather • Appreciate • Evaluate • Preserve','August 1','#493b29','#dfba83'],
+[922,'🍂','Mabon','Balance','Balance • Preserve • Replenish • Prepare','September 22','#483027','#dfab86'],
+[1031,'🌙','Samhain','Release','Remember • Reflect • Release • Rest','October 31','#352a40','#c5a6df'],
+[1221,'❄️','Yule','Wintering','Restore • Reflect • Replenish • Prepare','December 21','#3b3044','#cbb0e4']];
+function render(){const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Denver',month:'numeric',day:'numeric'}).formatToParts(new Date());const day=Number(parts.find(p=>p.type==='month').value)*100+Number(parts.find(p=>p.type==='day').value);let i=seasons.length-1;for(let j=0;j<seasons.length;j++){if(day>=seasons[j][0])i=j;}const s=seasons[i],n=seasons[(i+1)%seasons.length];const card=document.getElementById('card');card.style.setProperty('--bg',s[6]);card.style.setProperty('--accent',s[7]);document.getElementById('heading').textContent=`${s[1]} ${s[2]} · The Season of ${s[3]}`;document.getElementById('intentions').textContent=s[4];document.getElementById('next').textContent=`Next checkpoint: ${n[1]} ${n[2]} · ${n[5]}`;}
+render();setInterval(render,30000);document.addEventListener('visibilitychange',render);
+</script></body></html>
